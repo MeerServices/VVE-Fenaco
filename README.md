@@ -1,15 +1,15 @@
 # FENACO VvE
 
 Webapp (PWA) voor de Vereniging van Eigenaars Fenacoliuslaan 18A en 18B te Maassluis:
-overzicht, balans, kosten en contracten, voorschieten, besluiten met handtekening, taken,
-documenten, contacten en meterstanden. Werkt op iPhone en Android en kan op het beginscherm.
+overzicht, berichten (chat), kosten en contracten, energiecheck, balans, voorschieten, besluiten met handtekening,
+taken met antwoorden, documenten, contacten en meterstanden. Werkt op iPhone en Android en kan op het beginscherm.
 
 Inloggen gaat met **gebruikersnaam en wachtwoord** (net als de Gezinsagenda).
 Zonder Firebase-instellingen draait de app in **demomodus** (alleen lokaal op het toestel).
 
 ## 1. GitHub Pages
 Repository → **Settings → Pages** → *Deploy from a branch* → `main` / `/ (root)` → Save.
-De app staat daarna op `https://meerservices.github.io/fenaco/`.
+De app staat daarna op `https://meerservices.github.io/VVE-Fenaco/`.
 
 ## 2. Firebase koppelen
 1. <https://console.firebase.google.com> → **Project toevoegen** → `FENACO VvE`.
@@ -27,12 +27,30 @@ De app staat daarna op `https://meerservices.github.io/fenaco/`.
 3. Maak accounts voor Rick en Linda met de rol **Alleen lezen** en geef ze hun gebruikersnaam en wachtwoord.
 
 ## Rollen
-- **Beheerder**: alles, ook documenten, instellingen en accounts.
+- **Beheerder**: alles, ook documenten, instellingen, accounts, energieaanbiedingen en het logboek.
 - **Lid**: lezen en invoeren; verrekenen alleen wat je zelf hebt voorgeschoten.
-- **Alleen lezen**: alles bekijken, niets wijzigen (afgedwongen in de Firestore-regels).
+- **Alleen lezen**: alles bekijken, niets wijzigen (afgedwongen in de Firestore-regels);
+  wel berichten plaatsen en antwoorden bij taken geven.
 
 Iedereen kan zijn eigen wachtwoord wijzigen via het logo linksboven.
 Wachtwoord vergeten: Firebase → Authentication → Users → ⋮ → wachtwoord opnieuw instellen.
+
+## Handleiding in het kort
+De volledige handleiding staat in de app: tik op het **logo linksboven** (elk onderdeel kan worden voorgelezen).
+
+- **Menubalk:** op de telefoon vegen; op de pc de pijltjes ‹ ›, het muiswiel of de schuifbalk.
+- **Wie ben ik:** rechtsboven staat je naam met *Beheerder* of *Lid*; bij alleen lezen een oogje.
+- **Berichten:** gezamenlijke chat voor iedereen met toegang (ook alleen lezen). Rood getal = nieuwe berichten.
+  Eigen berichten verwijderen kan; de beheerder kan elk bericht verwijderen. Ctrl+Enter verstuurt op de pc.
+- **Inspreken:** knop *Inspreken* bij notities, antwoorden en berichten. Werkt het niet (soms op iPhone),
+  gebruik dan de microfoon van het toetsenbord.
+- **Contacten:** meerdere telefoonnummers en e-mailadressen per contact, één per regel, eventueel met naam
+  (`Rick 06 12345678`). Ronde knoppen om te bellen, WhatsApp, sms of e-mail.
+- **Energie:** vergelijking van het huidige contract met aanbiedingen, met advies. Elk kwartaal (5 jan/apr/jul/okt)
+  komt er een melding; de beheerder werkt de aanbiedingen bij.
+- **Voorschieten:** alleen wie het voorschoot (of de beheerder) kan verrekenen, met datum; daarna op slot.
+- **Logboek (beheerders):** alles wat wordt toegevoegd, gewijzigd (oude → nieuwe waarde), verwijderd, getekend,
+  verrekend, geopend, geplaatst of in-/uitgelogd, met naam en tijd. Zoeken en filteren op persoon.
 
 ## Installeren
 - **iPhone (Safari):** deelknop → *Zet op beginscherm*.

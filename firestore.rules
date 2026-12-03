@@ -53,6 +53,12 @@ service cloud.firestore {
       allow create: if toegang() && request.resource.data.email == email() && request.resource.data.tekst is string && request.resource.data.tekst.size() <= 2000;
       allow delete: if admin();
     }
+    // Berichten (chat): iedereen met toegang leest en plaatst eigen berichten; verwijderen door de schrijver of de beheerder.
+    match /berichten/{id} {
+      allow read: if toegang();
+      allow create: if toegang() && request.resource.data.email == email() && request.resource.data.tekst is string && request.resource.data.tekst.size() <= 2000;
+      allow delete: if admin() || (toegang() && resource.data.email == email());
+    }
     // Privé-documenten: alleen van jezelf.
     match /prive/{e}/items/{id} { allow read, write: if toegang() && e == email(); }
     // Overige onderdelen.
