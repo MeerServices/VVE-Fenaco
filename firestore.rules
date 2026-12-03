@@ -20,14 +20,16 @@ service cloud.firestore {
       allow read: if toegang();
       allow write: if admin();
     }
-    // Logboek: iedereen voegt alleen eigen regels toe, nooit wijzigen; alleen de hoofdbeheerder leest.
+    // Logboek: iedereen voegt alleen eigen regels toe, nooit wijzigen; alleen beheerders lezen.
     match /logboek/{id} {
       allow create: if toegang() && request.resource.data.email == email();
-      allow read, delete: if superB();
+      allow read, delete: if admin();
     }
     // Documenten en bestanden: lezen voor iedereen met toegang, beheren alleen door de beheerder.
     match /documenten/{id} { allow read: if toegang(); allow write: if admin(); }
     match /bestanden/{id} { allow read: if toegang(); allow write: if admin(); }
+    // Energiecheck: lezen voor iedereen, aanbiedingen beheren alleen door de beheerder.
+    match /energie/{id} { allow read: if toegang(); allow write: if admin(); }
     // Instellingen (breukdelen, reserve, bijdragen): alleen de beheerder.
     match /instellingen/{id} { allow read: if toegang(); allow write: if admin(); }
     // Voorschieten: verrekend = op slot. Verrekenen alleen door wie het voorschoot (of de beheerder).
