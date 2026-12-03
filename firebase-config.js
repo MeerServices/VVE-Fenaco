@@ -19,7 +19,7 @@ export const firebaseConfig = {
 
 // Inloggen gaat met gebruikersnaam en wachtwoord.
 // Intern wordt een gebruikersnaam omgezet naar <naam>@fenaco.vve.
-// Hoofdbeheerder(s): gebruikersnamen die altijd toegang hebben, de toegang beheren
-// en het logboek zien. Staat ook in firestore.rules (functie superB()).
-export const SUPER_NAMEN = ["martin"];
-export const SUPER = SUPER_NAMEN.map(n => n + "@fenaco.vve");
+// Hoofdbeheerder (net als bij GA): logt in met dit e-mailadres en een wachtwoord,
+// heeft altijd toegang, beheert de accounts en ziet het logboek.
+// Staat ook in firestore.rules (functie superB()).
+export const SUPER = ["meersamsung@gmail.com"];

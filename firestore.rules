@@ -5,8 +5,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function email() { return request.auth.token.email.lower(); }
     function naam() { return email().split('@')[0]; }
-    // Hoofdbeheerder: zelfde gebruikersnaam als SUPER_NAMEN in firebase-config.js.
-    function superB() { return request.auth != null && email().matches('.*@fenaco[.]vve') && naam() in ['martin']; }
+    // Hoofdbeheerder: zelfde adres als SUPER in firebase-config.js (net als bij GA).
+    function superB() { return request.auth != null && email() in ['meersamsung@gmail.com']; }
     function toegangDoc() { return /databases/$(database)/documents/toegang/$(email()); }
     function heeftDoc() { return request.auth != null && exists(toegangDoc()); }
     // Alleen accounts die de beheerder in de app heeft aangemaakt (account: true).

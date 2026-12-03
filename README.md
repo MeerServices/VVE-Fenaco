@@ -15,14 +15,14 @@ De app staat daarna op `https://meerservices.github.io/fenaco/`.
 1. <https://console.firebase.google.com> → **Project toevoegen** → `FENACO VvE`.
 2. **Firestore Database → Database maken** → `eur3 (europe-west)` → productiemodus.
 3. **Authentication → Aan de slag → E-mail/wachtwoord** inschakelen (alleen het eerste schuifje).
-4. **Authentication → Users → Gebruiker toevoegen**: maak het beheeraccount aan.
-   Vul bij e-mail `martin@fenaco.vve` in (gebruikersnaam *martin*) en kies een wachtwoord.
+4. **Authentication → Users → Gebruiker toevoegen**: maak het beheeraccount aan met het
+   beheerdersadres uit `firebase-config.js` (net als bij GA) en een wachtwoord.
 5. **Authentication → Instellingen → Geautoriseerde domeinen** → voeg `meerservices.github.io` toe.
 6. **Firestore → Regels**: plak `firestore.rules` en klik **Publiceren**.
 7. **Projectinstellingen → Je apps → Web (`</>`)** → kopieer `firebaseConfig` naar `firebase-config.js`.
 
 ## 3. Eerste keer
-1. Log in met gebruikersnaam **martin** en je wachtwoord.
+1. Log in met het beheerdersadres en je wachtwoord.
 2. Tabblad **Toegang** → *Gegevens importeren* → kies `fenaco-export.json` (eenmalig).
 3. Maak accounts voor Rick en Linda met de rol **Alleen lezen** en geef ze hun gebruikersnaam en wachtwoord.
 
