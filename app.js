@@ -59,7 +59,8 @@ const months=()=>{const st=String(S.settings.start||'');const[y,m]=st.split('-')
 const bal=x=>{const n=months(),res=+S.settings['res'+x]||0,bij=+S.settings['bij'+x]||0,due=n*(res+bij),paid=S.stortingen.filter(r=>r.app===x).reduce((t,r)=>t+(+r.bedrag||0),0);return{n,res,bij,due,paid,saldo:paid-due}};
 const saldo=()=>{let s=0;for(const k of S.kas){if(k.verrekend)continue;const b=+k.bedrag||0,a=b*shareA(k.sleutel);if(k.betaler==='A')s+=(b-a);else if(k.betaler==='B')s-=a}return s};
 
-function nav(){const tb=isAdmin?[...TABS,['toegang','Toegang','users'],...(isSuper?[['logboek','Logboek','lock']]:[])]:TABS;$('#tabs').innerHTML=tb.map(([id,l,i])=>`<button class="tab" role="tab" data-t="${id}" aria-selected="${id===tab}">${ic(i,'width:18px;height:18px')}${l}</button>`).join('')}
+function nav(){const tb=isAdmin?[...TABS,['toegang','Toegang','users'],...(isSuper?[['logboek','Logboek','lock']]:[])]:TABS;$('#tabs').innerHTML=tb.map(([id,l,i])=>`<button class="tab" role="tab" data-t="${id}" aria-selected="${id===tab}">${ic(i,'width:18px;height:18px')}${l}</button>`).join('');const a=$('#tabs [aria-selected=true]');if(a)requestAnimationFrame(()=>{try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}})}
+document.getElementById('tabs').addEventListener('wheel',e=>{const t=e.currentTarget;if(t.scrollWidth>t.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){t.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 function help(id){const h=HELP[id];return`<details class="help"><summary>${ic('info')}Uitleg<span class="sp"></span><span class="ib" data-say="${id}" title="Voorlezen">${ic('speak')}</span></summary><div class="tx">${h.map(p=>`<p>${esc(p)}</p>`).join('')}</div></details>`}
 function head(title,btn){return`<div class="head"><h2>${title}</h2><span class="sp"></span>${btn||''}</div>`}
 const newBtn=(k,l='Nieuw')=>`<button class="btn pri" data-new="${k}">${ic('plus')}${l}</button>`;
