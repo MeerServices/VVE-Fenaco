@@ -1,13 +1,17 @@
 rules_version = '2';
 // FENACO VvE – Firestore-regels. Plak dit in Firebase → Firestore → Regels → Publiceren.
+// Inloggen gaat met gebruikersnaam + wachtwoord; intern is dat <naam>@fenaco.vve.
 service cloud.firestore {
   match /databases/{database}/documents {
     function email() { return request.auth.token.email.lower(); }
-    // Hoofdbeheerder (zelfde adres als SUPER in firebase-config.js).
-    function superB() { return request.auth != null && email() in ['meersamsung@gmail.com']; }
-    function heeftDoc() { return request.auth != null && exists(/databases/$(database)/documents/toegang/$(email())); }
-    function toegang() { return superB() || (heeftDoc() && request.auth.token.email_verified == true); }
-    function rol() { return superB() ? 'beheerder' : get(/databases/$(database)/documents/toegang/$(email())).data.get('rol', 'lezen'); }
+    function naam() { return email().split('@')[0]; }
+    // Hoofdbeheerder: zelfde gebruikersnaam als SUPER_NAMEN in firebase-config.js.
+    function superB() { return request.auth != null && email().matches('.*@fenaco[.]vve') && naam() in ['martin']; }
+    function toegangDoc() { return /databases/$(database)/documents/toegang/$(email()); }
+    function heeftDoc() { return request.auth != null && exists(toegangDoc()); }
+    // Alleen accounts die de beheerder in de app heeft aangemaakt (account: true).
+    function toegang() { return superB() || (heeftDoc() && get(toegangDoc()).data.get('account', false) == true); }
+    function rol() { return superB() ? 'beheerder' : get(toegangDoc()).data.get('rol', 'lezen'); }
     function admin() { return toegang() && rol() == 'beheerder'; }
     function schrijven() { return toegang() && rol() in ['beheerder', 'lid']; }
 
@@ -39,6 +43,13 @@ service cloud.firestore {
       allow read: if toegang();
       allow create: if schrijven();
       allow update, delete: if admin();
+    }
+    // Antwoorden bij taken: iedereen met toegang (ook alleen lezen) mag een eigen antwoord plaatsen;
+    // wijzigen kan niet, verwijderen alleen de beheerder.
+    match /reacties/{id} {
+      allow read: if toegang();
+      allow create: if toegang() && request.resource.data.email == email() && request.resource.data.tekst is string && request.resource.data.tekst.size() <= 2000;
+      allow delete: if admin();
     }
     // Privé-documenten: alleen van jezelf.
     match /prive/{e}/items/{id} { allow read, write: if toegang() && e == email(); }
