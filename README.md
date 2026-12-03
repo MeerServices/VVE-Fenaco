@@ -53,7 +53,21 @@ De volledige handleiding staat in de app: tik op het **logo linksboven** (elk on
   verrekend, geopend, geplaatst of in-/uitgelogd, met naam en tijd. Zoeken en filteren op persoon.
 
 ## Installeren
-- **iPhone (Safari):** deelknop → *Zet op beginscherm*.
-- **Android (Chrome):** menu ⋮ → *App installeren*.
+Link: <https://meerservices.github.io/VVE-Fenaco/> (stap voor stap ook in de app: inlogscherm en handleiding).
+
+**iPhone / iPad (Safari)**
+1. Open de link in **Safari**.
+2. Tik onderin op de deelknop (vierkantje met pijl omhoog). Niet te zien? Eerst rechtsonder op **…**, dan **Deel**.
+3. Veeg omhoog en tik op **Zet op beginscherm** (soms eerst **Meer**).
+4. Laat de naam **FENACO** staan en tik op **Voeg toe**.
+5. Open de app via het icoon en log in.
+
+**Android (Chrome)**
+1. Open de link in **Chrome**.
+2. Tik op de melding **Installeren** als die verschijnt; anders menu **⋮** rechtsboven → **App installeren** / **Toevoegen aan startscherm**.
+3. Bevestig met **Installeren** en open de app via het icoon.
+   Samsung Internet: menu → **Pagina toevoegen aan** → **Startscherm**.
+
+**Pc (Chrome / Edge):** installeer-icoon rechts in de adresbalk, of menu → *Opslaan en delen* → *Installeren*.
 
 © VipWare
