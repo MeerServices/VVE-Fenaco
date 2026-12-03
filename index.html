@@ -36,7 +36,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .logo small{display:block;font-size:12px;opacity:.85}
 .sp{flex:1}
 .who{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
-.who .chip{background:rgba(255,255,255,.2);color:#fff}
+.who .chip{background:rgba(255,255,255,.2);color:#fff;flex:none}.who .wn{min-width:0;overflow:hidden;text-overflow:ellipsis}.who .ro-i{display:inline-flex;align-items:center;padding:3px 6px}
+.cbs{display:inline-flex;gap:6px;align-items:center}.cbtn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);text-decoration:none}.cbtn:hover{background:color-mix(in srgb,var(--c) 20%,transparent)}
+.crows{display:grid;gap:6px;margin-bottom:8px}.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.crow .cv{font-weight:600;word-break:break-all}.crow .cl{font-size:12px;color:var(--mut)}
+.mic{display:inline-flex;align-items:center;gap:5px;margin:2px 0 4px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card,transparent);color:var(--blue);font:inherit;font-size:13px;cursor:pointer;width:max-content}.mic.on{background:var(--bad);border-color:var(--bad);color:#fff;animation:pul 1.2s infinite}@keyframes pul{50%{opacity:.7}}
+@media(max-width:600px){.who .chip:not(.ro-i){font-size:11px;padding:2px 6px}}
 .ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer;padding:0 10px}
 .top .ib{color:#fff;border-color:rgba(255,255,255,.35)}
 .ib:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
