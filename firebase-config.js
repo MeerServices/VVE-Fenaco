@@ -9,12 +9,12 @@
 //  alles wordt dan alleen lokaal op dit toestel bewaard.
 // ===================================================================
 export const firebaseConfig = {
-  apiKey: "VUL-IN",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyA-sOjjSGWQpnsidr2oc3xitQTn3dH4chg",
+  authDomain: "vve-fenaco.firebaseapp.com",
+  projectId: "vve-fenaco",
+  storageBucket: "vve-fenaco.firebasestorage.app",
+  messagingSenderId: "20815902728",
+  appId: "1:20815902728:web:908128b9adf3a994e039bd"
 };
 
 // Inloggen gaat met gebruikersnaam en wachtwoord.
