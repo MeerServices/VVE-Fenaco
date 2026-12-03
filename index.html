@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FENACO VvE</title>
+<meta name="theme-color" content="#9a3f2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FENACO">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for two neighbours: calm, compact, trustworthy
+   IDEA the house itself: brick facade with blue-white awnings, each floor carries its own share
+   PICTURE line drawing of Fenacoliuslaan 18 with 18B upstairs and 18A downstairs, live monthly share beside each floor
+   COLOUR ground white / night slate; brick #9a3f2b dominant in the header band; awning blue #1f4e8c support; amber #e0a100 accent for what needs action
+   TYPE Figtree 600/700 display + Inter text
+   LAYOUT header band with logo and tabs; overview = facade left, figures right; below 600px stacked: title, facade, figures, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171c);--ink:light-dark(#1b1d21,#eceae6);--mut:light-dark(#5d636b,#a3a8ae);--line:light-dark(#e3e1dc,#2c3138);--card:light-dark(#faf8f5,#1b1f25);--brick:#9a3f2b;--brick2:light-dark(#7d3222,#b65840);--blue:light-dark(#1f4e8c,#7fa8e0);--amb:light-dark(#b07d00,#e0a100);--ok:light-dark(#2f7a4a,#6cc08b);--bad:light-dark(#b3261e,#f08a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,Inter,sans-serif;letter-spacing:-.01em;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{background:var(--brick);color:#fff;padding:10px max(16px,4vw) 0}
+.bar{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 0;text-align:left}
+.logo b{font:700 22px Figtree,sans-serif;letter-spacing:.02em}
+.logo small{display:block;font-size:12px;opacity:.85}
+.sp{flex:1}
+.who{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+.who .chip{background:rgba(255,255,255,.2);color:#fff}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer;padding:0 10px}
+.top .ib{color:#fff;border-color:rgba(255,255,255,.35)}
+.ib:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.ib:focus-visible,.tab:focus-visible,summary:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.tabs{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:8px auto 0;scrollbar-width:none}
+.tab{flex:none;display:flex;align-items:center;gap:6px;padding:9px 12px;border:0;border-radius:10px 10px 0 0;background:none;color:#fff;opacity:.82;cursor:pointer;white-space:nowrap;font-weight:500}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1100px;margin:0 auto;padding:18px max(16px,4vw) 40px}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.head h2{font-size:24px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b1a2e)}
+.btn.del{color:var(--bad)}
+.help{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;background:var(--card);margin:0 0 14px}
+.help summary{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;font-weight:600;color:var(--blue)}
+.help summary::-webkit-details-marker{display:none}
+.help .tx{padding:0 14px 12px;color:var(--mut)}
+.help .tx p{margin:.3em 0}
+.list{display:grid;gap:8px}
+.it{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.it>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.it>summary::-webkit-details-marker{display:none}
+.it>summary .chev{transition:transform .15s;color:var(--mut)}
+.it[open]>summary .chev{transform:rotate(90deg)}
+.it .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .s{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.it .amt small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.body{padding:0 12px 12px 42px;display:grid;gap:8px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;font-size:14px;margin:0}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--mut)) 16%,transparent);color:var(--c,var(--mut));white-space:nowrap}
+.cat{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--c,var(--blue)) 14%,transparent);color:light-dark(var(--c,var(--blue)),color-mix(in srgb,var(--c,var(--blue)) 55%,white))}
+.ov{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:stretch}
+.house{border-radius:14px;background:linear-gradient(light-dark(#e9f1f8,#1d2633),light-dark(#f7f4ef,#181c22));padding:12px;display:flex;align-items:end;justify-content:center;min-height:300px}
+.house svg{width:100%;max-width:330px;height:auto}
+.figs{display:grid;gap:10px;align-content:start}
+.fig2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.fig2 .n{font:700 clamp(24px,5vw,40px)/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig2 .l{font-weight:600}
+.fig2 .m{color:var(--mut);font-size:13px;grid-column:1/-1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:18px}
+.card{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:left}
+.card b{display:block;font:700 20px Figtree,sans-serif}
+.card span{color:var(--mut);font-size:13px}
+.note{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--amb) 14%,transparent);border:1px solid color-mix(in srgb,var(--amb) 40%,transparent);margin-bottom:12px;font-size:14px}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.tot div{padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+.tot small{display:block;color:var(--mut);font-size:12px}
+.tot b{font:700 19px Figtree,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-bottom:12px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+input,select,textarea{font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);width:100%}
+textarea{min-height:90px;resize:vertical}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:19px;flex:1}
+.db{padding:14px 16px;display:grid;gap:10px;max-height:70vh;overflow:auto}
+.df{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.sigb{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px}
+.sigb img{max-width:100%;height:70px;object-fit:contain;background:#fff;border-radius:6px}
+canvas.pad{width:100%;height:130px;background:#fff;border:1px dashed var(--mut);border-radius:8px;touch-action:none}
+.empty{padding:22px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw}
+.toast.on{opacity:1}
+.grp{font:600 13px Inter,sans-serif;color:var(--mut);margin:14px 0 6px}
+a{color:var(--blue)}
+.scroll{overflow-x:auto}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.fig2{grid-template-columns:minmax(0,1fr)}.ov{grid-template-columns:minmax(0,1fr)}.house{min-height:0}.house svg{max-width:260px}.tot{grid-template-columns:minmax(0,1fr)}.body{padding-left:12px}.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body.ro [data-new],body.ro [data-edit],body.ro [data-del],body.ro [data-sign],body.ro [data-stand],body.ro [data-settle],body.ro [data-unlock],body.ro [data-share],body.ro [data-st]{display:none!important}
+body.ro .set input,body.ro .set select{pointer-events:none;opacity:.65}
+.top{padding-top:max(10px,env(safe-area-inset-top))}</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <button class="logo" id="logo" title="Over FENACO en uitleg">
+   <svg class="ico" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M4 21V9a8 8 0 0 1 16 0v12z"/><path d="M4 14h16M9 21v-4h6v4M8 10h2M14 10h2"/></svg>
+   <span><b>FENACO</b><small>VvE Fenacoliuslaan 18A &amp; 18B · <span class="ver"></span> · © VipWare</small></span>
+  </button>
+  <span class="sp"></span>
+  <span id="who" class="who"></span>
+  <button class="ib" id="speakAll" title="Uitleg van dit scherm voorlezen"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></button>
+ </div>
+ <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+<main id="main"><p class="empty">FENACO wordt geladen…</p></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

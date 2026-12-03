@@ -1,0 +1,51 @@
+rules_version = '2';
+// FENACO VvE – Firestore-regels. Plak dit in Firebase → Firestore → Regels → Publiceren.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function email() { return request.auth.token.email.lower(); }
+    // Hoofdbeheerder (zelfde adres als SUPER in firebase-config.js).
+    function superB() { return request.auth != null && email() in ['meersamsung@gmail.com']; }
+    function heeftDoc() { return request.auth != null && exists(/databases/$(database)/documents/toegang/$(email())); }
+    function toegang() { return superB() || (heeftDoc() && request.auth.token.email_verified == true); }
+    function rol() { return superB() ? 'beheerder' : get(/databases/$(database)/documents/toegang/$(email())).data.get('rol', 'lezen'); }
+    function admin() { return toegang() && rol() == 'beheerder'; }
+    function schrijven() { return toegang() && rol() in ['beheerder', 'lid']; }
+
+    // Wie mag erin, met welke rol (beheerder / lid / lezen). Alleen de beheerder wijzigt dit.
+    match /toegang/{e} {
+      allow read: if toegang();
+      allow write: if admin();
+    }
+    // Logboek: iedereen voegt alleen eigen regels toe, nooit wijzigen; alleen de hoofdbeheerder leest.
+    match /logboek/{id} {
+      allow create: if toegang() && request.resource.data.email == email();
+      allow read, delete: if superB();
+    }
+    // Documenten en bestanden: lezen voor iedereen met toegang, beheren alleen door de beheerder.
+    match /documenten/{id} { allow read: if toegang(); allow write: if admin(); }
+    match /bestanden/{id} { allow read: if toegang(); allow write: if admin(); }
+    // Instellingen (breukdelen, reserve, bijdragen): alleen de beheerder.
+    match /instellingen/{id} { allow read: if toegang(); allow write: if admin(); }
+    // Voorschieten: verrekend = op slot. Verrekenen alleen door wie het voorschoot (of de beheerder).
+    match /kas/{id} {
+      allow read: if toegang();
+      allow create: if schrijven();
+      allow update: if admin() || (schrijven() && resource.data.get('verrekend', false) == false
+        && (request.resource.data.get('verrekend', false) == false || resource.data.get('doorEmail', '') == email()));
+      allow delete: if admin() || (schrijven() && resource.data.get('verrekend', false) == false);
+    }
+    // Stortingen: invoeren mag ieder lid, wijzigen/verwijderen alleen de beheerder.
+    match /stortingen/{id} {
+      allow read: if toegang();
+      allow create: if schrijven();
+      allow update, delete: if admin();
+    }
+    // Privé-documenten: alleen van jezelf.
+    match /prive/{e}/items/{id} { allow read, write: if toegang() && e == email(); }
+    // Overige onderdelen.
+    match /{col}/{id} {
+      allow read: if toegang() && col in ['contracten', 'taken', 'besluiten', 'contacten', 'meters'];
+      allow write: if schrijven() && col in ['contracten', 'taken', 'besluiten', 'contacten', 'meters'];
+    }
+  }
+}
