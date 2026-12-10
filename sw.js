@@ -1,5 +1,5 @@
 // Service worker: app werkt ook offline. Verhoog VERSIE na elke update.
-const VERSIE = "fenaco-v1.8.0";
+const VERSIE = "fenaco-v1.8.2";
 const BESTANDEN = ["./", "index.html", "app.js", "firebase-config.js", "version.js", "manifest.json", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSIE).then(c => c.addAll(BESTANDEN)).then(() => self.skipWaiting()));
