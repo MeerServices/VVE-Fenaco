@@ -70,6 +70,20 @@ service cloud.firestore {
         && !(mijnApp() in resource.data.get('handtekeningen', {}))
         && request.resource.data.handtekeningen.diff(resource.data.get('handtekeningen', {})).affectedKeys().hasOnly([mijnApp()]));
     }
+    // Maandopname meters: beide eigenaren (ook met alleen leesrechten, mits appartement ingesteld) voegen toe.
+    // Wijzigen door wie hem maakte of de beheerder; verwijderen alleen de beheerder.
+    function opnemer() { return toegang() && (schrijven() || mijnApp() in ['A', 'B']); }
+    match /opnames/{id} {
+      allow read: if toegang();
+      allow create: if opnemer() && request.resource.data.email == email();
+      allow update: if admin() || (opnemer() && resource.data.email == email() && request.resource.data.email == email());
+      allow delete: if admin();
+    }
+    match /opnamefotos/{id} {
+      allow read: if toegang();
+      allow create: if opnemer() && request.resource.data.email == email() && request.resource.data.data is string && request.resource.data.data.size() < 900000;
+      allow delete: if admin();
+    }
     // Privé-documenten: alleen van jezelf.
     match /prive/{e}/items/{id} { allow read, write: if toegang() && e == email(); }
     // Overige onderdelen.
